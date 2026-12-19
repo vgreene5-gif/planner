@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preloaded year planner</title>
-<meta name="description" content="An interactive planner with two views: a one-page year that shows all twelve months as rows of days, and a perfect week of colour-coded time blocks. You add big rocks, little rocks and sand to the year, then drag blocks onto a Monday to Sunday grid and see where your hours go. Both print to landscape pages and each person keeps their own private plan. Also called a preloaded year, ideal week, time blocking template or year-at-a-glance calendar.">
+<meta name="description" content="An interactive planner with two views: a one-page year that shows all twelve months as rows of days, and a perfect week of colour-coded time blocks, plus goal, quarter, week and day pages. You add big rocks, little rocks and sand to the year, then drag blocks onto a Monday to Sunday grid and see where your hours go, set a handful of goals with steps, review each quarter and week, and pick three priorities each day. Pages print to landscape pages and each person keeps their own private plan. Also called a preloaded year, ideal week, time blocking template, goal planner, weekly review, daily priorities or year-at-a-glance calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -166,12 +166,62 @@ div.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 .dys label{min-width:48px;display:grid;place-items:center;padding:0 6px}
 .dys label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .catg label:has(input:focus-visible),.dys label:has(input:focus-visible){outline:3px solid var(--little)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px;align-items:start}
+.col h2+.three,.col h2+.steps,.col h2+.rk,.col h2+.sched{margin-top:8px}
+.col h2.sp{margin-top:22px}
+.qh{font-size:15px;font-weight:800;margin:24px 0 8px;color:var(--mute)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.gcard{background:var(--paper);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.gcard header{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.gcard h3{margin:0;font-size:18px;line-height:1.2;font-weight:800}
+.gcard.done h3{text-decoration:line-through;opacity:.6}
+.gcard .why{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}.meta span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg)}
+.prog{height:8px;border-radius:99px;background:var(--bg);overflow:hidden}.prog i{display:block;height:100%;background:var(--little);border-radius:99px}
+.steps{list-style:none;margin:0;padding:0}.steps li{border-top:1px solid var(--line)}
+.steps .chk{min-height:42px;font-weight:500;font-size:15px}
+.steps li:has(input:checked) .chk{text-decoration:line-through;color:var(--mute)}
+.gsub{display:block;font-size:13px;color:var(--mute);margin:-8px 0 6px 32px}
+.lnk{background:none;border:0;color:var(--little);font-weight:700;min-height:32px;padding:0 4px;text-decoration:underline}
+.three{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;counter-reset:t}
+.three li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:6px 12px 6px 6px}
+.three li::before{counter-increment:t;content:counter(t);flex:none;width:34px;height:34px;border-radius:50%;background:var(--big);color:var(--onc);display:grid;place-items:center;font-weight:800}
+.three input[type=text]{flex:1;border:0;background:none;font-size:17px;font-weight:600;min-height:40px;padding:0 4px;border-radius:6px}
+.three li.done input[type=text]{text-decoration:line-through;color:var(--mute)}
+.three li.done::before{background:var(--little)}
+input.ck{width:24px;height:24px;flex:none;accent-color:var(--little);margin:0}
+.fta{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;min-height:44px}
+label.fl{display:grid;gap:4px;font-weight:600;font-size:14px;margin-top:12px}
+label.fl:first-of-type{margin-top:8px}
+.tasks{list-style:none;margin:8px 0 0;padding:0}.task{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:44px}
+.task span{flex:1;font-weight:500}.task.done span{text-decoration:line-through;color:var(--mute)}
+.task .x{background:none;border:0;color:var(--mute);font-size:22px;min-width:44px;min-height:44px}
+.addrow{display:flex;gap:8px;margin-top:8px}.addrow input{flex:1}
+.sched{list-style:none;margin:8px 0 0;padding:0}.sched li{display:grid;grid-template-columns:100px 12px minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid var(--line);min-height:40px;font-size:15px}
+.sched time{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}.sched i{width:12px;height:12px;border-radius:3px}
+.rk{list-style:none;margin:8px 0 0;padding:0}.rk li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:40px}.rk li i{width:10px;height:10px;border-radius:3px;flex:none}.rk li b{font-weight:600}.rk li span{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.strip button{min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;display:grid;place-items:center;align-content:center;line-height:1.2;font-size:14px;padding:4px 2px}
+.strip button small{font-weight:600;color:var(--mute);font-size:12px}
+.strip button.today{border-color:var(--ink)}
+.strip button.full{background:var(--little);color:var(--onc);border-color:var(--little)}.strip button.full small{color:inherit}
+.wkchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wkchips button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:2px 10px;font-weight:700;font-size:13px;line-height:1.2}
+.wkchips button small{display:block;color:var(--mute);font-weight:600}
+.wkchips button.now{border-color:var(--ink)}.wkchips button.full{background:var(--little);color:var(--onc);border-color:var(--little)}.wkchips button.full small{color:inherit}
+.gpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gpick button{min-height:40px;border-radius:999px;border:2px dashed var(--line);background:none;padding:0 12px;font-weight:600;font-size:14px}
+.qg{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.qg header{display:flex;gap:8px;align-items:center}.qg header b{flex:1}
+.qg small{color:var(--mute)}
+.lv.lv2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gtile{min-height:120px;border:2px dashed var(--line);border-radius:16px;background:none;font-weight:600;color:var(--mute)}
+.gtile:hover,.gpick button:hover{border-color:var(--ink);color:var(--ink)}
+.col .task .x{width:auto;flex:none;display:grid;place-items:center;padding:0;min-height:44px}
 @media (max-width:600px){.stat b{font-size:32px}.hr{grid-template-columns:minmax(0,1fr) 70px}.hr .tr{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav class="band tabs" aria-label="Views"><div class="wrap"><a href="#year" id="tabYear" aria-current="page">Year</a><a href="#week" id="tabWeek">Perfect week</a></div></nav>
+<nav class="band tabs" aria-label="Views"><div class="wrap"><a href="#year" id="tabYear" aria-current="page">Year</a><a href="#week" id="tabWeek">Perfect week</a><a href="#goals" id="tabGoals">Goals</a><a href="#quarter" id="tabQuarter">Quarter</a><a href="#plan" id="tabPlan">Week plan</a><a href="#today" id="tabToday">Today</a></div></nav>
 <main id="vYear">
 <section class="band">
  <div class="wrap">
@@ -234,6 +284,10 @@ div.f{display:grid;gap:6px;font-weight:600;font-size:14px}
  <div class="wrap"><div class="col" id="wHours"></div></div>
 </section>
 </main>
+<main id="vGoals" hidden><section class="band"><div class="wrap" id="gBox"></div></section></main>
+<main id="vQuarter" hidden><section class="band"><div class="wrap" id="qBox"></div></section></main>
+<main id="vPlan" hidden><section class="band"><div class="wrap" id="pBox"></div></section></main>
+<main id="vToday" hidden><section class="band"><div class="wrap" id="tBox"></div></section></main>
 <footer class="band" style="padding-top:0">
  <div class="wrap">
   <p id="status">Loading your plan…</p>
@@ -307,6 +361,32 @@ div.f{display:grid;gap:6px;font-weight:600;font-size:14px}
  </form>
 </dialog>
 
+<dialog id="gdlg">
+ <form id="gfrm" method="dialog">
+  <h2 id="gTitle">Add goal</h2>
+  <label class="f">What do you want to accomplish?<input id="g-title" required maxlength="120" placeholder="Run a half marathon" autocomplete="off"></label>
+  <label class="f">Why does it matter to you?<textarea id="g-why" rows="2" maxlength="600" placeholder="When this gets hard, this is what you will read."></textarea></label>
+  <div class="lv lv2" role="radiogroup" aria-label="Kind of goal">
+   <label><input type="radio" name="gk" id="g-finish" value="finish"><b>Finish line</b>Done once, by a date</label>
+   <label><input type="radio" name="gk" id="g-habit" value="habit"><b>Habit</b>Something you keep doing</label>
+  </div>
+  <div class="two">
+   <label class="f">Target date<input id="g-due" type="date"></label>
+   <label class="f">Work on it in<select id="g-q"><option value="0">Not decided</option><option value="1">Q1 · Jan to Mar</option><option value="2">Q2 · Apr to Jun</option><option value="3">Q3 · Jul to Sep</option><option value="4">Q4 · Oct to Dec</option></select></label>
+  </div>
+  <label class="f">Area of life<input id="g-area" list="cats" maxlength="40" placeholder="Health" autocomplete="off"></label>
+  <label class="f">Steps, one per line<textarea id="g-steps" rows="4" maxlength="1500" placeholder="Pick a training plan&#10;Run three times a week for a month"></textarea></label>
+  <label class="chk"><input type="checkbox" id="g-done">Achieved</label>
+  <p class="err" id="g-err" hidden></p>
+  <div class="acts">
+   <button class="btn pri" value="save">Save</button>
+   <button class="btn" type="button" id="gCancel">Cancel</button>
+   <span class="spacer"></span>
+   <button class="btn del" type="button" id="gDel">Delete</button>
+  </div>
+ </form>
+</dialog>
+
 <div id="toast" hidden role="status"><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
 
 <script>
@@ -339,10 +419,19 @@ const CK=Object.fromEntries(CATS.map(c=>[c[0],c]));
 function cleanB(o){const s=Math.max(0,Math.min(1425,Math.round((+o.s||0)/15)*15));let e=Math.round((+o.e||s+60)/15)*15;e=Math.max(s+15,Math.min(1440,e));return{id:String(o.id||uid()),title:String(o.title||'').slice(0,80),cat:CK[o.cat]?o.cat:'deep',d:Math.max(0,Math.min(6,+o.d|0)),s,e,notes:String(o.notes||'').slice(0,1000),ex:!!o.ex}}
 let blocks=[];
 const WKEY='preloaded-week-blocks-v1';
-const getA=k=>k==='blocks'?blocks:items;
-const setA=(k,a)=>{if(k==='blocks')blocks=a;else items=a};
-const pathOf=k=>base+(k==='blocks'?'/lists/week':'');
-function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(items));localStorage.setItem(WKEY,JSON.stringify(blocks))}catch(e){}}
+let goals=[],pages=[];
+const GKEY='preloaded-goals-v1',PKEY='preloaded-pages-v1';
+function cleanG(o){const steps=(Array.isArray(o.steps)?o.steps:[]).filter(x=>x&&x.t).slice(0,20).map(x=>({t:String(x.t).slice(0,140),done:!!x.done}));
+  return{id:String(o.id||uid()),title:String(o.title||'').slice(0,120),why:String(o.why||'').slice(0,600),area:String(o.area||'').slice(0,40),kind:o.kind==='habit'?'habit':'finish',due:parse(o.due)?o.due:'',q:[1,2,3,4].includes(+o.q)?+o.q:0,yr:Number(o.yr)||year,steps,done:!!o.done,ex:!!o.ex}}
+function cleanP(o){const p={id:String(o.id||'')};
+  p.three=[0,1,2].map(i=>({t:String(o.three?.[i]?.t||'').slice(0,140),done:!!o.three?.[i]?.done}));
+  for(const f of ['notes','wins','change','theme','well'])p[f]=String(o[f]||'').slice(0,3000);
+  p.tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(x=>x&&x.t).slice(0,80).map(x=>({id:String(x.id||uid()),t:String(x.t).slice(0,140),done:!!x.done}));
+  return p}
+const getA=k=>k==='blocks'?blocks:k==='goals'?goals:k==='pages'?pages:items;
+const setA=(k,a)=>{if(k==='blocks')blocks=a;else if(k==='goals')goals=a;else if(k==='pages')pages=a;else items=a};
+const pathOf=k=>base+({blocks:'/lists/week',goals:'/lists/goals',pages:'/lists/pages'}[k]||'');
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(items));localStorage.setItem(WKEY,JSON.stringify(blocks));localStorage.setItem(GKEY,JSON.stringify(goals));localStorage.setItem(PKEY,JSON.stringify(pages))}catch(e){}}
 async function put(it,k='items'){
   const a=getA(k).slice();const i=a.findIndex(x=>x.id===it.id);if(i<0)a.push(it);else a[i]=it;setA(k,a);render();
   if(mode==='db'){try{await db.doc(pathOf(k)+'/'+it.id).set(it)}catch(e){flash('Could not save. Check your connection.')}}else saveLocal();
@@ -366,6 +455,8 @@ function useLocal(why){
   mode='local';
   try{items=(JSON.parse(localStorage.getItem(LKEY)||'[]')||[]).map(clean)}catch(e){items=[]}
   try{blocks=(JSON.parse(localStorage.getItem(WKEY)||'[]')||[]).map(cleanB)}catch(e){blocks=[]}
+  try{goals=(JSON.parse(localStorage.getItem(GKEY)||'[]')||[]).map(cleanG)}catch(e){goals=[]}
+  try{pages=(JSON.parse(localStorage.getItem(PKEY)||'[]')||[]).filter(x=>x&&x.id).map(cleanP)}catch(e){pages=[]}
   $('status').textContent=why;ready();
 }
 function ready(){$('addBtn').disabled=false;$('wAdd').disabled=false;render()}
@@ -415,7 +506,7 @@ function monthHTML(m,list,printMode){
 }
 
 /* ---------- render ---------- */
-function render(){renderYear();renderWeek()}
+function render(){renderYear();renderWeek();renderFocus()}
 function renderYear(){
   $('ytitle').textContent=year;
   const vis=visible();
@@ -488,7 +579,7 @@ $('prev').addEventListener('click',()=>{year--;render()});
 $('next').addEventListener('click',()=>{year++;render()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 document.querySelectorAll('.undoB').forEach(b=>b.addEventListener('click',doUndo));
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.closest('input,textarea')&&!$('dlg').open&&!$('wdlg').open&&!$('bdlg').open){e.preventDefault();doUndo()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.closest('input,textarea')&&!$('dlg').open&&!$('wdlg').open&&!$('bdlg').open&&!$('gdlg').open){e.preventDefault();doUndo()}});
 
 function loadExamples(){
   const y=year,E=[
@@ -546,7 +637,7 @@ function printDoc(html){const w=window.open('','_blank');if(!w){flash('Allow pop
 $('printBtn').addEventListener('click',()=>printDoc(printHTML()));
 
 /* ---------- backup ---------- */
-const backupText=()=>JSON.stringify({items:items.map(({id,title,lv,cat,start,end,notes,done,yr})=>({id,title,lv,cat,start,end,notes,done,yr})),week:blocks.map(({id,title,cat,d,s,e,notes})=>({id,title,cat,d,s,e,notes}))},null,1);
+const backupText=()=>JSON.stringify({items:items.map(({id,title,lv,cat,start,end,notes,done,yr})=>({id,title,lv,cat,start,end,notes,done,yr})),week:blocks.map(({id,title,cat,d,s,e,notes})=>({id,title,cat,d,s,e,notes})),goals:goals.map(({ex,...g})=>g),pages},null,1);
 const openBackup=()=>{$('b-err').hidden=true;$('bdlg').showModal()};
 $('backupBtn').addEventListener('click',openBackup);
 $('wBackup').addEventListener('click',openBackup);
@@ -560,8 +651,9 @@ $('importBtn').addEventListener('click',()=>{
   const wk=o&&!Array.isArray(o)&&Array.isArray(o.week)?o.week:[];
   if(!its){$('b-err').textContent='That does not look like a backup from this planner.';$('b-err').hidden=false;return}
   const a=its.filter(x=>x&&x.title).map(clean),b=wk.filter(x=>x&&x.title).map(cleanB);
-  a.forEach(x=>put(x,'items'));b.forEach(x=>put(x,'blocks'));
-  $('bdlg').close();$('b-text').value='';flash(`Restored ${a.length} items and ${b.length} blocks`);
+  const g=(o&&Array.isArray(o.goals)?o.goals:[]).filter(x=>x&&x.title).map(cleanG),pg=(o&&Array.isArray(o.pages)?o.pages:[]).filter(x=>x&&/^[dwq]-/.test(x.id||'')).map(cleanP);
+  a.forEach(x=>put(x,'items'));b.forEach(x=>put(x,'blocks'));g.forEach(x=>put(x,'goals'));pg.forEach(x=>put(x,'pages'));
+  $('bdlg').close();$('b-text').value='';flash(`Restored ${a.length} items, ${b.length} blocks, ${g.length} goals and ${pg.length} pages`);
 });
 
 /* ---------- perfect week ---------- */
@@ -742,28 +834,278 @@ function printWeekHTML(){
 }
 $('wPrint').addEventListener('click',()=>printDoc(printWeekHTML()));
 
+/* ---------- focus: goals, quarter, week plan, today ---------- */
+const DLONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MLONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const QN=d=>Math.floor(d.getMonth()/3)+1;
+const QR=['','Jan to Mar','Apr to Jun','Jul to Sep','Oct to Dec'];
+const isoD=d=>iso(d.getFullYear(),d.getMonth(),d.getDate());
+let fy=year,fq=year===now.getFullYear()?QN(now):1,pMon=mondayOf(now),tDay=TODAY,gEditing=null,view='year';
+const pend={};let pt;
+function pageOf(key){return pages.find(x=>x.id===key)||cleanP({id:key})}
+function setPath(o,path,v){const ps=path.split('.');let x=o;for(let i=0;i<ps.length-1;i++)x=x[ps[i]];x[ps[ps.length-1]]=v}
+function editPage(key,fn,soon){
+  const p=cleanP(pageOf(key));fn(p);
+  const a=pages.slice(),i=a.findIndex(x=>x.id===key);if(i<0)a.push(p);else a[i]=p;pages=a;
+  pend[key]=p;clearTimeout(pt);if(soon)flushPages();else pt=setTimeout(flushPages,700);
+}
+async function flushPages(){
+  clearTimeout(pt);const list=Object.values(pend);for(const k in pend)delete pend[k];if(!list.length)return;
+  if(mode==='db'){for(const p of list){try{await db.doc(pathOf('pages')+'/'+p.id).set(p)}catch(e){flash('Could not save. Check your connection.')}}}else saveLocal();
+}
+addEventListener('pagehide',flushPages);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushPages()});
+
+const threeHTML=(p,ph)=>`<ol class="three">${p.three.map((x,i)=>`<li class="${x.done?'done':''}"><input type="text" data-pf="three.${i}.t" value="${esc(x.t)}" maxlength="140" placeholder="${i?'':esc(ph)}" aria-label="Priority ${i+1}" autocomplete="off"><input type="checkbox" class="ck" data-pf="three.${i}.done"${x.done?' checked':''} aria-label="Priority ${i+1} done"></li>`).join('')}</ol>`;
+const area=(key,f,label,ph,rows=3)=>`<label class="fl">${label}<textarea class="fta" rows="${rows}" data-pf="${f}" maxlength="3000" placeholder="${esc(ph||'')}">${esc(pageOf(key)[f])}</textarea></label>`;
+const when=it=>fmt(it.start)+(it.end&&it.end>it.start?' – '+fmt(it.end):'');
+const rockList=(rs,empty)=>rs.length?`<ul class="rk">${rs.map(it=>`<li><i class="k-${it.lv}"></i><b>${esc(it.title)}</b><span>${esc(when(it))}</span></li>`).join('')}</ul>`:`<p class="empty">${empty}</p>`;
+const rocksIn=(a,b)=>items.filter(it=>it.start&&it.start<=b&&(it.end||it.start)>=a).sort((x,y)=>RANK[x.lv]-RANK[y.lv]||x.start.localeCompare(y.start));
+const qGoals=(y,q)=>goals.filter(g=>g.yr===y&&g.q===q);
+function nextSteps(gs,y){
+  if(!goals.some(g=>g.yr===y))return `<p class="empty">No goals for ${y} yet. <button class="lnk" data-goto="goals">Set your goals</button></p>`;
+  if(!gs.length)return `<p class="empty">No goals picked for this quarter. <button class="lnk" data-goto="quarter">Plan the quarter</button></p>`;
+  return `<ul class="steps">${gs.map(g=>{const i=g.steps.findIndex(s=>!s.done);
+    return i<0?`<li><span class="chk">${esc(g.title)}</span><small class="gsub" style="margin-left:0">${g.done?'Achieved':g.steps.length?'All steps done. Add the next one in Goals.':'No steps yet. Add one in Goals.'}</small></li>`
+    :`<li><label class="chk"><input type="checkbox" class="ck" data-gstep="${esc(g.id)}" data-i="${i}">${esc(g.steps[i].t)}</label><small class="gsub">${esc(g.title)}</small></li>`}).join('')}</ul>`;
+}
+const threeCount=key=>{const p=pages.find(x=>x.id===key);const f=p?p.three.filter(x=>x.t):[];return{f:f.length,d:f.filter(x=>x.done).length}};
+const picker=(attr,extra)=>`<div class="wkpick"><button data-${attr}="-1" aria-label="Previous">‹</button><button data-${attr}="1" aria-label="Next">›</button>${extra}</div>`;
+
+/* goals */
+function gCard(g){
+  const d=g.steps.filter(s=>s.done).length,t=g.steps.length,pc=g.done?100:t?Math.round(d/t*100):0;
+  const meta=[g.area,g.kind==='habit'?'Habit':'Finish line',g.due?'By '+fmt(g.due):''].filter(Boolean);
+  return `<article class="gcard${g.done?' done':''}"><header><h3>${esc(g.title)}</h3><button class="lnk" data-gedit="${esc(g.id)}">Edit</button></header>
+  <p class="meta">${meta.map(x=>`<span>${esc(x)}</span>`).join('')}</p>${g.why?`<p class="why">${esc(g.why)}</p>`:''}
+  <div class="prog" role="img" aria-label="${g.done?'Achieved':`${d} of ${t} steps done`}"><i style="width:${pc}%"></i></div>
+  ${t?`<ul class="steps">${g.steps.map((s,i)=>`<li><label class="chk"><input type="checkbox" class="ck" data-gstep="${esc(g.id)}" data-i="${i}"${s.done?' checked':''}>${esc(s.t)}</label></li>`).join('')}</ul>`:`<p class="empty">No steps yet. Break it into steps you could finish in a week.</p>`}</article>`;
+}
+function renderGoals(){
+  const gs=goals.filter(g=>g.yr===year),n=gs.filter(g=>!g.done).length,ex=gs.filter(g=>g.ex).length;
+  const sort=a=>a.sort((x,y)=>(x.done-y.done)||(x.due||'9').localeCompare(y.due||'9')||x.title.localeCompare(y.title));
+  const groups=[1,2,3,4,0].map(q=>[q,sort(gs.filter(g=>g.q===q))]).filter(([,a])=>a.length);
+  $('gBox').innerHTML=`<div class="top"><div><h1>Goals for ${year}</h1><p class="lede">A few goals that would change the year. Write down why each one matters, give it a quarter, and break it into steps you can finish in a week.</p></div>
+  <div class="yr" aria-label="Year"><button data-yr="-1" aria-label="Previous year">‹</button><button data-yr="1" aria-label="Next year">›</button></div></div>
+  <div class="bar-tools"><button class="btn pri" data-gadd="0">Add goal</button>${gs.length?`<span class="cap${n>7?' over':''}">${n} active${n>7?' · hard to keep this many in focus':' · aim for 5 to 7'}</span>`:''}<span class="spacer"></span><button class="btn" data-print="goals">Print version</button></div>
+  ${gs.length||mode==='loading'?'':`<div class="welcome"><h2>Set your goals for ${year}</h2><ol><li>Write 5 to 7 goals. Make each one specific and a bit of a stretch.</li><li>Say why each one matters. You will need that reason in March.</li><li>Give each goal a quarter, so only two or three are active at a time.</li></ol><div class="acts"><button class="btn pri" data-gadd="0">Add my first goal</button><button class="btn" data-gex="1">Show me example goals</button></div></div>`}
+  ${groups.map(([q,a])=>`<h2 class="qh">${q?`Q${q} · ${QR[q]}`:'No quarter yet'}</h2><div class="gcards">${a.map(gCard).join('')}<button class="gtile" data-gadd="${q}">+ Add a goal${q?' to Q'+q:''}</button></div>`).join('')}
+  ${ex?`<p class="exnote">${ex} example goals are showing. <button data-gclr="1">Remove examples</button></p>`:''}`;
+}
+function openG(g,p={}){
+  gEditing=g?g.id:null;
+  const v=g||{title:'',why:'',area:'',kind:'finish',due:'',q:p.q||0,steps:[],done:false};
+  $('gTitle').textContent=g?'Edit goal':'Add goal';
+  $('g-title').value=v.title;$('g-why').value=v.why;$('g-area').value=v.area;$('g-'+v.kind).checked=true;$('g-due').value=v.due;$('g-q').value=String(v.q);
+  $('g-steps').value=v.steps.map(s=>s.t).join('\n');$('g-done').checked=v.done;$('gDel').hidden=!g;$('g-err').hidden=true;
+  $('gdlg').showModal();setTimeout(()=>$('g-title').focus(),30);
+}
+function gdraft(){return $('gdlg').open?{editing:gEditing,title:$('g-title').value,why:$('g-why').value,area:$('g-area').value,kind:document.querySelector('[name=gk]:checked')?.value,due:$('g-due').value,q:$('g-q').value,steps:$('g-steps').value,done:$('g-done').checked}:null}
+$('gfrm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=$('g-title').value.trim();if(!title){$('g-err').textContent='Give the goal a name.';$('g-err').hidden=false;return}
+  const before=gEditing?goals.find(x=>x.id===gEditing)||null:null,old=before?before.steps:[];
+  const steps=$('g-steps').value.split('\n').map(s=>s.trim()).filter(Boolean).map(t=>({t,done:old.some(o=>o.t===t&&o.done)}));
+  const due=$('g-due').value;let q=+$('g-q').value;if(!q&&due&&!before)q=QN(parse(due));
+  const yr=due&&!before?parse(due).getFullYear():before?.yr||year;
+  const after=cleanG({...(before||{}),id:gEditing||uid(),title,why:$('g-why').value.trim(),area:$('g-area').value.trim(),kind:document.querySelector('[name=gk]:checked')?.value,due,q,steps,done:$('g-done').checked,yr});
+  $('gdlg').close();change([{before,after,k:'goals'}]);
+});
+$('gCancel').addEventListener('click',()=>$('gdlg').close());
+$('gDel').addEventListener('click',()=>{const b=goals.find(x=>x.id===gEditing);$('gdlg').close();if(b){change([{before:b,after:null,k:'goals'}]);flash(`Deleted "${b.title}"`,true)}});
+function loadGoalExamples(){
+  const y=year,E=[
+    ['Run a half marathon','Health','finish',`${y}-10-17`,3,'Proving to myself I can train for something hard and finish it.',['Pick a training plan','Run three times a week for a month','Sign up for the race','Finish a 10 mile long run']],
+    ['Launch the new service','Work','finish',`${y}-04-30`,2,'More people get help without adding staff.',['Write a one-page plan','Recruit five volunteers','Run a trial month','Launch day']],
+    ['Weekly date night','Family','habit','',1,'My family gets my best energy, not what is left over.',['Put it on the calendar every Friday','Plan the first month of dates','Keep it going 10 weeks in a row']],
+    ['Read 20 books','Growth','habit',`${y}-12-31`,1,'Reading keeps my thinking fresh.',['Choose the first five books','Read 20 minutes every morning','Finish book one']],
+    ['Pay off the car','Finances','finish',`${y}-09-30`,0,'Freedom from the monthly payment.',['Set the extra payment amount','Automate the payment']]];
+  change(E.map(([title,area,kind,due,q,why,st])=>({before:null,after:cleanG({id:uid(),title,area,kind,due,q,why,steps:st.map(t=>({t,done:false})),yr:y,ex:true}),k:'goals'})));
+}
+
+/* quarter */
+function renderQuarter(){
+  const key=`q-${fy}-${fq}`,qs=new Date(fy,(fq-1)*3,1),qe=new Date(fy,fq*3,0);
+  const gs=qGoals(fy,fq),other=goals.filter(g=>g.yr===fy&&g.q!==fq&&!g.done);
+  const wks=[];for(let d=parse(mondayOf(qs));d<=qe;d=addDays(d,7))wks.push(isoD(d));
+  const curW=mondayOf(now);
+  $('qBox').innerHTML=`<div class="top"><div><h1>Q${fq} ${fy}</h1><p class="lede">Look back at the last quarter, pick the two or three goals that get your energy for the next thirteen weeks, and check what is already on the calendar.</p></div></div>
+  ${picker('qstep',`<span>${QR[fq]}</span><button data-qstep="0">This quarter</button>`)}
+  <div class="fgrid" data-page="${key}">
+   <section class="col"><h2>Goals this quarter</h2>
+    ${gs.length?gs.map(g=>{const d=g.steps.filter(s=>s.done).length,t=g.steps.length,nx=g.steps.find(s=>!s.done);
+      return `<div class="qg"><header><b>${esc(g.title)}</b><button class="lnk" data-gedit="${esc(g.id)}">Edit</button><button class="lnk" data-gq="${esc(g.id)}" data-q="0">Remove</button></header><div class="prog"><i style="width:${g.done?100:t?Math.round(d/t*100):0}%"></i></div><small>${g.done?'Achieved':nx?'Next: '+esc(nx.t):t?'All steps done':'No steps yet'}</small></div>`}).join(''):`<p class="empty">No goals picked for Q${fq} yet.</p>`}
+    ${other.length?`<p class="why" style="margin:14px 0 0">Add a goal to this quarter</p><div class="gpick">${other.map(g=>`<button data-gq="${esc(g.id)}" data-q="${fq}">+ ${esc(g.title)}${g.q?` <small>(Q${g.q})</small>`:''}</button>`).join('')}</div>`:''}
+    <button class="add" data-gadd="${fq}">New goal for Q${fq}</button>
+   </section>
+   <section class="col"><h2>Look back, then ahead</h2>
+    ${area(key,'wins','What went well last quarter?','Wins, big and small')}
+    ${area(key,'change','What did not, and what will you change?')}
+    ${area(key,'theme','One word or phrase for this quarter','Finish strong',1)}
+   </section>
+   <section class="col"><h2>Already on the calendar</h2>${rockList(rocksIn(isoD(qs),isoD(qe)).filter(it=>it.lv!=='sand'),'No big or little rocks this quarter.')}
+    <h2 class="sp">Weeks</h2><p class="why" style="margin:0">How many of each week's three you finished. Open a week to plan it.</p>
+    <div class="wkchips">${wks.map(w=>{const c=threeCount('w-'+w),d=parse(w);return `<button data-pmon="${w}" class="${w===curW?'now':''}${c.f&&c.d===c.f?' full':''}">${MONTHS[d.getMonth()]} ${d.getDate()}<small>${c.f?c.d+' of '+c.f:'Not planned'}</small></button>`}).join('')}</div>
+   </section>
+  </div>`;
+}
+
+/* week plan */
+function renderPlan(){
+  const mon=parse(pMon),sun=addDays(mon,6),key='w-'+pMon,p=pageOf(key);
+  const thu=addDays(mon,3),gs=qGoals(thu.getFullYear(),QN(thu)).filter(g=>!g.done);
+  const days=DN.map((n,i)=>{const d=addDays(mon,i),k=isoD(d),c=threeCount('d-'+k);return `<button data-tday="${k}" class="${k===TODAY?'today':''}${c.f&&c.d===c.f?' full':''}" aria-label="Open ${DLONG[d.getDay()]}">${n}<small>${c.f?c.d+' of '+c.f:d.getDate()}</small></button>`}).join('');
+  $('pBox').innerHTML=`<div class="top"><div><h1>Week of ${MLONG[mon.getMonth()]} ${mon.getDate()}</h1><p class="lede">Look back at last week, then choose three results that would make this week count. Keep them where you can see them every day.</p></div></div>
+  ${picker('pstep',`<button data-pstep="0">This week</button><button class="lnk" data-goto="week">Open your perfect week</button>`)}
+  <div class="fgrid" data-page="${key}">
+   <section class="col"><h2>Three for the week</h2>${threeHTML(p,'The result that matters most this week')}
+    <h2 class="sp">Days</h2><p class="why" style="margin:0">Open a day to pick its three.</p><div class="strip">${days}</div></section>
+   <section class="col"><h2>Look back at last week</h2>
+    ${area(key,'wins','What went well?','Wins, big and small')}
+    ${area(key,'change','What will you do differently this week?')}</section>
+   <section class="col"><h2>Goal steps for Q${QN(thu)}</h2>${nextSteps(gs,thu.getFullYear())}
+    <h2 class="sp">On the calendar this week</h2>${rockList(rocksIn(pMon,isoD(sun)),'Nothing from your year calendar this week.')}</section>
+   <section class="col"><h2>Notes</h2><textarea class="fta" rows="6" data-pf="notes" maxlength="3000" aria-label="Notes for the week">${esc(p.notes)}</textarea></section>
+  </div>`;
+}
+
+/* today */
+function renderToday(){
+  const dt=parse(tDay),key='d-'+tDay,p=pageOf(key),wp=pageOf('w-'+mondayOf(dt)),wd=(dt.getDay()+6)%7;
+  const sch=blocks.filter(b=>b.d===wd).sort((a,b)=>a.s-b.s);
+  const gs=qGoals(dt.getFullYear(),QN(dt)).filter(g=>!g.done);
+  const canPull=p.three.some(x=>!x.t)&&wp.three.some(x=>x.t&&!x.done&&!p.three.some(y=>y.t===x.t));
+  const open=p.three.filter(x=>x.t&&!x.done).length+p.tasks.filter(x=>!x.done).length;
+  $('tBox').innerHTML=`<div class="top"><div><h1>${DLONG[dt.getDay()]}, ${MLONG[dt.getMonth()]} ${dt.getDate()}</h1><p class="lede">Pick the three things that would make today a win. Everything else is extra.</p></div></div>
+  ${picker('tstep',`${tDay!==TODAY?'<button data-tstep="0">Today</button>':''}<button class="lnk" data-pmon="${mondayOf(dt)}">Open this week's plan</button><span class="spacer"></span><button class="btn" data-print="today">Print version</button>`)}
+  <div class="fgrid" data-page="${key}">
+   <section class="col"><h2>Today's three</h2>${threeHTML(p,'The one thing that would make today a win')}
+    ${canPull?`<button class="add" data-pull="1">Fill from this week's three</button>`:''}
+    <h2 class="sp">Everything else</h2>
+    ${p.tasks.length?`<ul class="tasks">${p.tasks.map(t=>`<li class="task${t.done?' done':''}"><input type="checkbox" class="ck" data-tk="${esc(t.id)}"${t.done?' checked':''} aria-label="Done: ${esc(t.t)}"><span>${esc(t.t)}</span><button class="x" data-tx="${esc(t.id)}" aria-label="Remove ${esc(t.t)}">×</button></li>`).join('')}</ul>`:''}
+    <form class="addrow" id="tAddForm"><input class="fta" id="tNew" maxlength="140" placeholder="Add a task" autocomplete="off" aria-label="New task"><button class="btn">Add</button></form>
+   </section>
+   <section class="col"><h2>Your ${DLONG[dt.getDay()]} plan</h2>
+    ${sch.length?`<ul class="sched">${sch.map(b=>`<li><time>${fmtT(b.s)}–${fmtT(b.e)}</time><i style="background:${CK[b.cat][2]}"></i><span>${esc(b.title)}</span></li>`).join('')}</ul>`:`<p class="empty">Nothing in your perfect week for ${DLONG[dt.getDay()]}s yet. <button class="lnk" data-goto="week">Design it</button></p>`}
+    <h2 class="sp">On the calendar</h2>${rockList(rocksIn(tDay,tDay),'Nothing from your year calendar today.')}
+    <h2 class="sp">Goal steps</h2>${nextSteps(gs,dt.getFullYear())}
+   </section>
+   <section class="col"><h2>Notes</h2><textarea class="fta" rows="5" data-pf="notes" maxlength="3000" aria-label="Notes for the day">${esc(p.notes)}</textarea>
+    ${area(key,'well','End of day: what went well?')}
+    <button class="btn" style="margin-top:12px" data-carry="1"${open?'':' disabled'}>${open?`Move ${open} unfinished to tomorrow`:'Nothing left to move'}</button>
+   </section>
+  </div>`;
+}
+function carry(){
+  const key='d-'+tDay,p=pageOf(key),nd=isoD(addDays(parse(tDay),1)),np=pageOf('d-'+nd);
+  const todo=[...p.three.filter(x=>x.t&&!x.done).map(x=>x.t),...p.tasks.filter(x=>!x.done).map(x=>x.t)].filter(t=>!np.tasks.some(y=>y.t===t)&&!np.three.some(y=>y.t===t));
+  editPage('d-'+nd,q=>{todo.forEach(t=>q.tasks.push({id:uid(),t,done:false}))},true);
+  flash(todo.length?`Moved ${todo.length} to ${DLONG[parse(nd).getDay()]}`:'Those are already on tomorrow');
+}
+
+/* print */
+function printTodayHTML(){
+  const dt=parse(tDay),p=pageOf('d-'+tDay),wd=(dt.getDay()+6)%7,sch=blocks.filter(b=>b.d===wd).sort((a,b)=>a.s-b.s);
+  const css=`@page{size:portrait;margin:12mm}*{box-sizing:border-box}body{margin:0;font:12px/1.4 "Libre Franklin",Arial,sans-serif;color:#1a1817;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:26px;margin:0 0 14px;font-weight:800}h2{font-size:14px;margin:16px 0 6px;font-weight:800}.g{display:grid;grid-template-columns:3fr 2fr;gap:28px}
+ul{margin:0;padding:0;list-style:none}li{border-bottom:1px solid #ddd;min-height:28px;display:flex;gap:8px;align-items:center}
+.n{width:22px;height:22px;border-radius:50%;background:#990f3d;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.bx{width:13px;height:13px;border:1.5px solid #1a1817;border-radius:3px;flex:none}.done{text-decoration:line-through;color:#888}
+.t{color:#6b5f5a;width:92px;flex:none;font-size:11px}.dot{width:9px;height:9px;border-radius:2px;flex:none}.ln{border-bottom:1px solid #ddd;height:28px}.nt{white-space:pre-wrap}
+.tool{position:fixed;top:10px;right:10px}@media print{.tool{display:none}}.tool button{font:600 14px sans-serif;padding:8px 16px;border-radius:999px;border:2px solid #1a1817;background:#1a1817;color:#fff;cursor:pointer}`;
+  const lines=n=>Array.from({length:n},()=>'<div class="ln"></div>').join('');
+  const three=p.three.map((x,i)=>`<li class="${x.done?'done':''}"><span class="n">${i+1}</span>${esc(x.t)}</li>`).join('');
+  const tasks=p.tasks.map(t=>`<li class="${t.done?'done':''}"><span class="bx"></span>${esc(t.t)}</li>`).join('')+Array.from({length:Math.max(3,10-p.tasks.length)},()=>'<li><span class="bx"></span></li>').join('');
+  const s=sch.map(b=>`<li><span class="t">${fmtT(b.s)}–${fmtT(b.e)}</span><span class="dot" style="background:${CK[b.cat][2]}"></span>${esc(b.title)}</li>`).join('')||'<li>Nothing planned</li>';
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${DLONG[dt.getDay()]}, ${MLONG[dt.getMonth()]} ${dt.getDate()}</title><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>
+<div class="tool"><button onclick="print()">Print</button></div>
+<h1>${DLONG[dt.getDay()]}, ${MLONG[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}</h1>
+<div class="g"><div><h2>Today's three</h2><ul>${three}</ul><h2>Everything else</h2><ul>${tasks}</ul></div>
+<div><h2>Plan for the day</h2><ul>${s}</ul><h2>Notes</h2>${p.notes?`<p class="nt">${esc(p.notes)}</p>`:''}${lines(8)}<h2>What went well?</h2>${p.well?`<p class="nt">${esc(p.well)}</p>`:''}${lines(3)}</div></div>
+<script>addEventListener('load',()=>setTimeout(()=>print(),400))<\/script></body></html>`;
+}
+function printGoalsHTML(){
+  const gs=goals.filter(g=>g.yr===year);
+  const css=`@page{size:portrait;margin:12mm}*{box-sizing:border-box}body{margin:0;font:12px/1.4 "Libre Franklin",Arial,sans-serif;color:#1a1817}
+h1{font-size:26px;margin:0 0 4px;font-weight:800}h2{font-size:14px;margin:18px 0 6px;font-weight:800;color:#6b5f5a}.g{border-top:1px solid #ddd;padding:8px 0;break-inside:avoid}
+.g b{font-size:15px}.m{color:#6b5f5a}.w{font-style:italic;margin:2px 0}ul{margin:4px 0 0;padding:0;list-style:none}li{display:flex;gap:8px;align-items:center;min-height:20px}
+.bx{width:12px;height:12px;border:1.5px solid #1a1817;border-radius:3px;flex:none}.dn .bx{background:#0d7680;border-color:#0d7680}.dn{color:#888;text-decoration:line-through}
+.tool{position:fixed;top:10px;right:10px}@media print{.tool{display:none}}.tool button{font:600 14px sans-serif;padding:8px 16px;border-radius:999px;border:2px solid #1a1817;background:#1a1817;color:#fff;cursor:pointer}`;
+  const body=[1,2,3,4,0].map(q=>{const a=gs.filter(g=>g.q===q);return a.length?`<h2>${q?`Q${q} · ${QR[q]}`:'No quarter yet'}</h2>${a.map(g=>`<div class="g"><b>${g.done?'✓ ':''}${esc(g.title)}</b> <span class="m">${esc([g.area,g.kind==='habit'?'Habit':'Finish line',g.due?'by '+fmt(g.due):''].filter(Boolean).join(' · '))}</span>${g.why?`<p class="w">${esc(g.why)}</p>`:''}<ul>${g.steps.map(s=>`<li class="${s.done?'dn':''}"><span class="bx"></span>${esc(s.t)}</li>`).join('')}</ul></div>`).join('')}`:''}).join('')||'<p>No goals yet.</p>';
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Goals for ${year}</title><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>
+<div class="tool"><button onclick="print()">Print</button></div><h1>Goals for ${year}</h1>${body}
+<script>addEventListener('load',()=>setTimeout(()=>print(),400))<\/script></body></html>`;
+}
+
+/* focus rendering and events */
+const FOCUS='#vGoals,#vQuarter,#vPlan,#vToday';
+function renderFocus(force){
+  if(!force){const a=document.activeElement;if(a&&a.closest&&a.closest(FOCUS)&&a.matches('input:not([type=checkbox]),textarea'))return}
+  if(view==='goals')renderGoals();else if(view==='quarter')renderQuarter();else if(view==='plan')renderPlan();else if(view==='today')renderToday();
+}
+document.addEventListener('input',e=>{
+  const el=e.target.closest?.('[data-pf]');if(!el)return;const key=el.closest('[data-page]')?.dataset.page;if(!key)return;
+  const cb=el.type==='checkbox',v=cb?el.checked:el.value;
+  editPage(key,p=>setPath(p,el.dataset.pf,v),cb);
+  if(cb)el.closest('li')?.classList.toggle('done',v);
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset?.gstep){const g=goals.find(x=>x.id===el.dataset.gstep);if(!g)return;const steps=g.steps.map((s,i)=>i===+el.dataset.i?{...s,done:el.checked}:s);change([{before:g,after:cleanG({...g,steps}),k:'goals'}]);return}
+  if(el.dataset?.tk){const id=el.dataset.tk;editPage('d-'+tDay,p=>{const t=p.tasks.find(x=>x.id===id);if(t)t.done=el.checked},true);el.closest('li')?.classList.toggle('done',el.checked);return}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='tAddForm')return;e.preventDefault();
+  const t=$('tNew').value.trim();if(!t)return;
+  editPage('d-'+tDay,p=>p.tasks.push({id:uid(),t,done:false}),true);renderFocus(true);$('tNew')?.focus();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||!t.closest(FOCUS))return;const D=t.dataset;
+  if(D.goto){location.hash='#'+D.goto;return}
+  if(D.yr){year+=+D.yr;render();return}
+  if(D.gadd!=null){if(mode!=='loading')openG(null,{q:+D.gadd});return}
+  if(D.gedit){const g=goals.find(x=>x.id===D.gedit);if(g)openG(g);return}
+  if(D.gex){loadGoalExamples();return}
+  if(D.gclr){const ex=goals.filter(x=>x.ex&&x.yr===year);change(ex.map(g=>({before:g,after:null,k:'goals'})));flash(`Removed ${ex.length} example goals`,true);return}
+  if(D.gq){const g=goals.find(x=>x.id===D.gq);if(g)change([{before:g,after:cleanG({...g,q:+D.q,yr:+D.q?fy:g.yr}),k:'goals'}]);return}
+  if(D.qstep){const n=+D.qstep;if(!n){fy=now.getFullYear();fq=QN(now)}else{fq+=n;if(fq<1){fq=4;fy--}if(fq>4){fq=1;fy++}}renderFocus(true);return}
+  if(D.pstep){const n=+D.pstep;pMon=n?mondayOf(addDays(parse(pMon),7*n)):mondayOf(now);renderFocus(true);return}
+  if(D.tstep){const n=+D.tstep;tDay=n?isoD(addDays(parse(tDay),n)):TODAY;renderFocus(true);return}
+  if(D.pmon){pMon=D.pmon;location.hash='#plan';return}
+  if(D.tday){tDay=D.tday;location.hash='#today';return}
+  if(D.tx){const id=D.tx;editPage('d-'+tDay,p=>{p.tasks=p.tasks.filter(x=>x.id!==id)},true);renderFocus(true);return}
+  if(D.pull){const wp=pageOf('w-'+mondayOf(parse(tDay)));editPage('d-'+tDay,p=>{const add=wp.three.filter(x=>x.t&&!x.done&&!p.three.some(y=>y.t===x.t)).map(x=>x.t);p.three.forEach(x=>{if(!x.t&&add.length){x.t=add.shift();x.done=false}})},true);renderFocus(true);return}
+  if(D.carry){carry();return}
+  if(D.print==='today'){printDoc(printTodayHTML());return}
+  if(D.print==='goals'){printDoc(printGoalsHTML());return}
+});
+
 /* views */
-function route(){const w=location.hash==='#week';$('vYear').hidden=w;$('vWeek').hidden=!w;$('tabYear').setAttribute('aria-current',w?'false':'page');$('tabWeek').setAttribute('aria-current',w?'page':'false')}
+const VIEWS=[['year','vYear','tabYear'],['week','vWeek','tabWeek'],['goals','vGoals','tabGoals'],['quarter','vQuarter','tabQuarter'],['plan','vPlan','tabPlan'],['today','vToday','tabToday']];
+function route(){const h=location.hash.slice(1),cur=VIEWS.find(v=>v[0]===h)||VIEWS[0];flushPages();for(const v of VIEWS){$(v[1]).hidden=v!==cur;$(v[2]).setAttribute('aria-current',v===cur?'page':'false')}const was=view;view=cur[0];renderFocus(true);if(was!==view&&mode!=='loading')scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- export + hot reload ---------- */
 addEventListener('claude:export',e=>{
   e.detail.setRows('#lists',sortItems(items.filter(inYear)).map(it=>({Priority:LV[it.lv].one,Item:it.title,Area:it.cat,Starts:it.start||'No date yet',Ends:it.end||'',Done:it.done?'Yes':'No',Notes:it.notes})));
   e.detail.setRows('#wk',blocks.slice().sort((a,b)=>a.d-b.d||a.s-b.s).map(b=>({Day:DN[b.d],Starts:fmtT(b.s),Ends:fmtT(b.e),Block:b.title,Type:CK[b.cat][1],Notes:b.notes})));
+  e.detail.setRows('#gBox',goals.filter(g=>g.yr===year).map(g=>({Goal:g.title,Why:g.why,Area:g.area,Kind:g.kind==='habit'?'Habit':'Finish line',Quarter:g.q?'Q'+g.q:'',Target:g.due,Achieved:g.done?'Yes':'No',Steps:g.steps.map(s=>(s.done?'[x] ':'[ ] ')+s.t).join('; ')})));
 });
 function start(d){
   if(d&&d.year)year=d.year;if(d&&d.show)show={...show,...d.show};if(d&&d.q){q=d.q;$('q').value=d.q}
   if(d&&parse(d.wMon))wMon=d.wMon;
+  if(d&&d.fy&&d.fq){fy=d.fy;fq=d.fq}if(d&&parse(d.pMon))pMon=d.pMon;if(d&&parse(d.tDay))tDay=d.tDay;
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',show[c.dataset.lv]));
   syncHours();route();render();connect();
-  const dr=d&&d.draft,wd=d&&d.wdraft;
-  if(dr||wd){const wait=setInterval(()=>{if(mode==='loading')return;clearInterval(wait);
+  const dr=d&&d.draft,wd=d&&d.wdraft,gd=d&&d.gdraft;
+  if(dr||wd||gd){const wait=setInterval(()=>{if(mode==='loading')return;clearInterval(wait);
     if(dr){const it=dr.editing?items.find(x=>x.id===dr.editing):null;openDlg(it,{});editing=dr.editing||null;$('f-title').value=dr.title||'';if(dr.lv)$('f-'+dr.lv).checked=true;$('f-start').value=dr.start||'';$('f-end').value=dr.end||'';$('f-cat').value=dr.cat||'';$('f-notes').value=dr.notes||'';$('f-done').checked=!!dr.done}
+    else if(gd){const g=gd.editing?goals.find(x=>x.id===gd.editing):null;openG(g,{});gEditing=gd.editing||null;$('g-title').value=gd.title||'';$('g-why').value=gd.why||'';$('g-area').value=gd.area||'';if(gd.kind)$('g-'+gd.kind).checked=true;$('g-due').value=gd.due||'';$('g-q').value=gd.q||'0';$('g-steps').value=gd.steps||'';$('g-done').checked=!!gd.done}
     else{const b=wd.editing?blocks.find(x=>x.id===wd.editing):null;openW(b,{});wEditing=wd.editing||null;$('w-title').value=wd.title||'';if(wd.cat&&$('w-c-'+wd.cat))$('w-c-'+wd.cat).checked=true;(wd.days||[]).forEach((v,i)=>{$('w-d'+i).checked=!!v});$('w-s').value=wd.s||'';$('w-e').value=wd.e||'';$('w-notes').value=wd.notes||''}
   },300)}
 }
 const h=window.claude?.hot;
-h?.snapshot?.(()=>({year,show,q,wMon,draft:draft(),wdraft:wdraft()}));
+h?.snapshot?.(()=>({year,show,q,wMon,fy,fq,pMon,tDay,draft:draft(),wdraft:wdraft(),gdraft:gdraft()}));
 h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
